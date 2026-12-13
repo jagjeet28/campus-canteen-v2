@@ -12,7 +12,7 @@ public class Db {
     // Set DB_URL / DB_USER / DB_PASS as environment variables, or edit the defaults below for local use.
     static final String URL = env("DB_URL", "jdbc:mysql://localhost:3306/canteen_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true");
     static final String USER = env("DB_USER", "root");
-    static final String PASS = env("DB_PASS","Palak##285");
+    static final String PASS = env("DB_PASS","root");
 
     static Connection conn() throws SQLException { return DriverManager.getConnection(URL, USER, PASS); }
 
