@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Canteen | Pre-Order and Queue Management</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+</head>
+<body>
+
+<!-- ============ SIGN IN ============ -->
+<section id="auth">
+  <div class="auth-side">
+    <div class="brand"><span class="mark">C</span><span>Campus Canteen</span></div>
+    <h1>Order ahead.<br>Skip the queue.</h1>
+    <p>Pre-order from the campus canteen, pay online, and know exactly when your food will be ready.</p>
+    <ul>
+      <li>Digital order token with QR code</li>
+      <li>Live status and estimated preparation time</li>
+      <li>UPI payments and complete order history</li>
+    </ul>
+  </div>
+  <div class="auth-main">
+    <div class="auth-card">
+      <h2 id="authTitle">Sign in</h2>
+      <p class="muted" id="authSub">Welcome back. Enter your details to continue.</p>
+      <form id="authForm" autocomplete="on">
+        <label id="nameWrap" hidden>Full name<input id="aName" placeholder="e.g. Priya Sharma"></label>
+        <label>Email<input id="aEmail" type="email" placeholder="you@college.edu" required></label>
+        <label>Password<input id="aPass" type="password" placeholder="At least 4 characters" required></label>
+        <button class="btn primary wide" id="authBtn">Sign in</button>
+      </form>
+      <p class="switch"><span id="switchText">New student?</span> <a href="#" id="switchLink">Create an account</a></p>
+      <p class="hint">Staff demo login: <b>staff@canteen.com</b> / <b>staff123</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <header>
+    <div class="brand"><span class="mark">C</span><span>Campus Canteen</span></div>
+    <nav id="nav"></nav>
+    <div class="user">
+      <button class="btn ghost sm" id="themeBtn" title="Toggle dark mode">Dark mode</button>
+      <span class="who" id="userName"></span>
+      <button class="btn ghost sm" id="logout">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Student: menu -->
+    <section id="v-menu" class="view">
+      <div class="menu-col">
+        <div class="page-head"><div><h2>Menu</h2><p class="muted">Choose your items. Preparation time is shown on each dish.</p></div></div>
+        <div class="toolbar"><input id="search" placeholder="Search dishes"><div id="cats" class="chips"></div></div>
+        <div id="grid" class="grid"></div>
+      </div>
+      <aside class="cart">
+        <h3>Your order</h3>
+        <div id="cartItems"></div>
+        <div class="line"><span>Estimated preparation</span><b id="cartEta">-</b></div>
+        <div class="line total"><span>Total</span><b id="cartTotal">₹0</b></div>
+        <button class="btn primary wide" id="placeBtn">Proceed to payment</button>
+      </aside>
+    </section>
+
+    <!-- Student: orders -->
+    <section id="v-orders" class="view" hidden>
+      <div class="page-head"><div><h2>My orders</h2><p class="muted">Live status updates every few seconds.</p></div>
+        <div class="filters"><input id="oSearch" placeholder="Search token or item"><select id="oStatus"><option value="">All statuses</option><option>PLACED</option><option>PREPARING</option><option>READY</option><option>COMPLETED</option><option>CANCELLED</option></select></div>
+      </div>
+      <div id="orderList" class="orders"></div>
+    </section>
+
+    <!-- Staff: queue -->
+    <section id="v-queue" class="view" hidden>
+      <div class="page-head"><div><h2>Order queue</h2><p class="muted">Move orders forward with one click.</p></div><input id="qSearch" placeholder="Find by token or student"></div>
+      <div class="stats" id="stats"></div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- Staff: manage menu -->
+    <section id="v-manage" class="view" hidden>
+      <div class="page-head"><div><h2>Manage menu</h2><p class="muted">Add, edit, hide or remove dishes and set preparation times.</p></div></div>
+      <form id="itemForm" class="item-form">
+        <input type="hidden" id="fId">
+        <label>Dish name<input id="fName" required></label>
+        <label>Category<input id="fCat" list="catList" required><datalist id="catList"><option>Breakfast</option><option>Snacks</option><option>Meals</option><option>Beverages</option></datalist></label>
+        <label>Price (₹)<input id="fPrice" type="number" min="1" step="0.5" required></label>
+        <label>Prep time (min)<input id="fPrep" type="number" min="1" max="120" value="10" required></label>
+        <button class="btn primary" id="fSave">Add dish</button><button type="button" class="btn ghost" id="fReset" hidden>Cancel edit</button>
+      </form>
+      <div class="table" id="manageList"></div>
+    </section>
+
+    <!-- Staff: reports -->
+    <section id="v-report" class="view" hidden>
+      <div class="page-head"><div><h2>Sales report</h2><p class="muted">Revenue, popular dishes, payments and customer feedback.</p></div></div>
+      <div id="report"></div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" hidden><div class="modal-box" id="modalBox"></div></div>
+<div id="bill"></div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

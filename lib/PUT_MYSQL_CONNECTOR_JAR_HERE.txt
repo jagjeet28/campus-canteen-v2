@@ -1,0 +1,1 @@
+Copy mysql-connector-j-x.x.x.jar (from your old project's lib folder) into this folder.
